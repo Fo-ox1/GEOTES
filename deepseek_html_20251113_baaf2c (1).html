@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>География и т.д. | тест</title>
+<style>
+  :root{
+    --bg:linear-gradient(180deg,#f8fafc,#eef2ff);
+    --card:#ffffff;
+    --accent:#6d28d9;
+    --accent-2:#2563eb;
+    --muted:#6b7280;
+    --success:#16a34a;
+    --danger:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:var(--bg);
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  header{padding:28px 40px 8px}
+  h1{margin:0;font-size:26px;letter-spacing:-0.2px}
+  p.lead{margin:6px 0 0;color:var(--muted)}
+  main{width:100%;padding:24px 40px 40px}
+  .section{
+    margin:18px auto 28px;
+    max-width:1100px;
+    border-radius:14px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+    padding:18px 20px;
+    box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+    transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+  }
+  .section:hover{transform:translateY(-4px); box-shadow: 0 18px 40px rgba(15,23,42,0.1)}
+  .section h2{margin:0 0 8px;font-size:18px}
+  .q{
+    padding:14px;border-radius:12px;background:rgba(255,255,255,0.9);
+    border:1px solid rgba(14,165,233,0.03);
+    margin:12px 0; display:block; transition:box-shadow .25s, transform .25s;
+  }
+  .q h3{margin:0 0 10px;font-size:15px}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  label.opt{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+    border:1px solid transparent;cursor:pointer;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+    transition:transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s, background .18s;
+  }
+  label.opt:hover{transform:translateY(-4px); box-shadow:0 8px 24px rgba(16,24,40,0.06)}
+  input[type=radio], input[type=checkbox]{width:18px;height:18px;flex:0 0 18px}
+  .controls{display:flex;gap:10px;align-items:center;margin-top:12px}
+  button.btn{
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));
+    color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;
+    box-shadow:0 8px 20px rgba(99,102,241,0.12);transition:transform .12s, box-shadow .12s;
+  }
+  button.btn:active{transform:translateY(1px)}
+  button.ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--muted);padding:8px 12px;border-radius:10x}
+  .note{margin-top:10px;font-size:14px;min-height:20px;transition:all .35s;opacity:0;transform:translateY(6px)}
+  .note.show{opacity:1;transform:translateY(0)}
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+  .badge.ok{background:rgba(16,185,129,0.12);color:var(--success);border:1px solid rgba(16,185,129,0.08)}
+  .badge.err{background:rgba(239,68,68,0.08);color:var(--danger);border:1px solid rgba(239,68,68,0.06)}
+  .modal-backdrop{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;z-index:60;opacity:0;visibility:hidden;transition:opacity .28s}
+  .modal-backdrop.show{opacity:1;visibility:visible}
+  .modal{width:min(720px,92%);background:linear-gradient(180deg,#ffffff,#fbfdff);padding:22px;border-radius:14px;text-align:center;box-shadow:0 18px 60px rgba(2,6,23,0.4);transform:scale(0.9);transition:transform .28s}
+  .modal.show{transform:scale(1)}
+  .confetti-canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:70;opacity:0;transition:opacity .35s}
+  .confetti-canvas.show{opacity:1}
+  footer{padding:20px 40px 60px;color:var(--muted);font-size:13px}
+  .highlight-correct{animation:correctGlow .9s ease forwards}
+  .highlight-wrong{animation:wrongPulse .9s ease forwards}
+  @keyframes correctGlow{0%{box-shadow:0 0 0 rgba(16,185,129,0)}50%{box-shadow:0 8px 30px rgba(16,185,129,0.12)}100%{box-shadow:0 0 0 rgba(16,185,129,0)}}
+  @keyframes wrongPulse{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+  @media (max-width:900px){ .opts{grid-template-columns:1fr} .section{padding:14px} header{padding:18px} main{padding:18px} }
+</style>
+</head>
+<body>
+<header>
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;">
+<h1>География и т.д. | тест</h1>
+<p class="lead">ещё один тест... бро ты учись и т.д. (пожалуйста)</p>
+</div>
+</header>
+<main id="main"></main>
+<div style="max-width:1200px;margin:20px auto 40px;display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 24px;z-index:10">
+<button class="btn" id="submit-all">Отправить результат</button>
+<button class="ghost" id="reset">Сбросить тест</button>
+</div>
+<div aria-hidden="true" class="modal-backdrop" id="backdrop" style="pointer-events:none">
+<div aria-modal="true" class="modal" id="modalBox" role="dialog">
+<h3 id="modal-title">Результаты теста</h3>
+<p id="modal-body"></p>
+<div style="margin-top:12px"><button class="btn" id="close-modal">Закрыть</button></div>
+</div>
+</div>
+<canvas class="confetti-canvas" id="confetti"></canvas>
+<footer>
+<div style="max-width:1200px;margin:0 auto;text-align:center">молодцы, простофили 🤝😜</div>
+</footer>
+<script>
+// ВОПРОСЫ ПО КОНСПЕКТУ - МЭО, ВВП, ВНП, ТИПЫ ЭКОНОМИЧЕСКИХ РАЙОНОВ И ДР.
+const data = [
+  {section:'Международные экономические отношения (МЭО)', qs:[
+    {q:'Что такое МЭО?', opts:['Экономические отношения между государствами, региональными группировками, ТНК и другими субъектами мирового хозяйства','Только торговые отношения между странами','Финансовые операции между банками разных стран','Политические соглашения между государствами'], ans:0, type:'single'},
+    {q:'Какие формы МЭО существуют?', opts:['Только международная торговля','Международная торговля, финансово-кредитные отношения, научно-техническое сотрудничество, международные услуги, трудовая миграция, туризм','Только финансы и кредит','Только научно-техническое сотрудничество и туризм'], ans:1, type:'single'},
+    {q:'Что является основой мирового хозяйства?', opts:['Международный туризм','Международная торговля','Финансово-кредитные отношения','Научно-техническое сотрудничество'], ans:1, type:'single'},
+    {q:'Когда впервые был использован термин "мировая торговля"?', opts:['В 15 веке','В 12 веке','В 18 веке','В 20 веке'], ans:1, type:'single'},
+    {q:'Для чего была создана ВТО?', opts:['Для организации мировой торговли','Для регулирования финансовых рынков','Для контроля за миграцией','Для развития туризма'], ans:0, type:'single'},
+    {q:'Сколько стран входит в ВТО на 2024 год?', opts:['120 стран','150 стран','164 страны','200 стран'], ans:2, type:'single'},
+    {q:'Когда Казахстан вступил в ВТО?', opts:['2005 год','2010 год','2015 год','2020 год'], ans:2, type:'single'},
+    {q:'Какие из перечисленных относятся к формам МЭО?', opts:['Международная торговля и финансово-кредитные отношения','Только политические отношения','Только культурный обмен','Только спортивные мероприятия'], ans:0, type:'single'},
+    {q:'Что НЕ является формой МЭО?', opts:['Международная торговля','Научно-техническое сотрудничество','Внутренняя торговля','Международный туризм'], ans:2, type:'single'},
+    {q:'Какая организация регулирует мировую торговлю?', opts:['МВФ','ВТО','ООН','НАТО'], ans:1, type:'single'}
+  ]},
+  {section:'Показатели экономики: ВВП и ВНП', qs:[
+    {q:'Что такое ВВП?', opts:['Стоимость всех конечных товаров и услуг, произведенных в стране в течение года','Стоимость национальной экономики внутри страны и за ее пределами','Только стоимость экспортируемых товаров','Только стоимость промышленной продукции'], ans:0, type:'single'},
+    {q:'Что такое ВНП?', opts:['Стоимость товаров, произведенных только внутри страны','Стоимость национальной экономики, развивающейся внутри страны и за ее пределами','Только стоимость импортируемых товаров','Только стоимость сельскохозяйственной продукции'], ans:1, type:'single'},
+    {q:'Что означает рост ВВП страны?', opts:['Увеличение численности населения','Увеличение производства товаров и услуг','Увеличение импорта','Увеличение налогов'], ans:1, type:'single'},
+    {q:'Что входит в понятие ВНП?', opts:['Только продукция, произведенная внутри страны','Услуги и продукты, произведенные за границей отечественными производителями, финансовые операции, перемещенные денежные средства','Только товары, произведенные для внутреннего рынка','Только сырьевые ресурсы'], ans:1, type:'single'},
+    {q:'Что свидетельствует о благосостоянии граждан?', opts:['ВНП','ВВП','Чистые факторные доходы','Экспорт'], ans:1, type:'single'},
+    {q:'Что такое чистые факторные доходы?', opts:['Стоимость импортируемых товаров','Стоимость продукции, созданной факторами производства, находящимися в собственности граждан данной страны','Разница между экспортом и импортом','Доходы от туризма'], ans:1, type:'single'},
+    {q:'Как рассчитывается ВНП?', opts:['ВНП = ВВП - чистые факторные доходы','ВНП = ВВП + чистые факторные доходы','ВНП = Экспорт - Импорт','ВНП = ВВП × 2'], ans:1, type:'single'},
+    {q:'Что показывает ВВП на душу населения?', opts:['Уровень инфляции в стране','Уровень жизни в стране','Объем экспорта','Количество предприятий'], ans:1, type:'single'},
+    {q:'Чем отличается ВВП от ВНП?', opts:['ВВП включает зарубежные доходы, а ВНП - нет','ВНП включает зарубежные доходы граждан, а ВВП - только внутреннее производство','Разницы нет, это одинаковые понятия','ВВП учитывает импорт, а ВНП - экспорт'], ans:1, type:'single'},
+    {q:'Что НЕ входит в расчет ВВП?', opts:['Покупка нового автомобиля','Строительство дома','Теневая экономика','Оплата медицинских услуг'], ans:2, type:'single'},
+    {q:'Какие доходы включаются в ВНП?', opts:['Только зарплаты госслужащих','Прибыль от инвестиций за границей, зарплата граждан работающих за рубежом','Только доходы от экспорта','Только доходы от туризма'], ans:1, type:'single'},
+    {q:'Что такое валовый национальный продукт?', opts:['Показатель только промышленного производства','Стоимость национальной экономики внутри и вне страны','Только стоимость сельского хозяйства','Показатель импортных операций'], ans:1, type:'single'}
+  ]},
+  {section:'Типы экономических районов', qs:[
+    {q:'Какие типы экономических районов существуют?', opts:['Только высокоразвитые и аграрные','Высокоразвитые, старопромышленные, районы нового освоения, аграрные','Только промышленные и сельскохозяйственные','Только развитые и развивающиеся'], ans:1, type:'single'},
+    {q:'Чем характеризуются высокоразвитые районы?', opts:['Наличием крупных научных центров, наукоемких производств, развитой непроизводственной сферой','Преобладанием сельского хозяйства','Отсутствием промышленности','Низким уровнем образования'], ans:0, type:'single'},
+    {q:'Что такое старопромышленные (депрессивные) районы?', opts:['Районы с развитой IT-индустрией','Районы, возникшие в эпоху промышленной революции, с преобладанием рядовых производств','Районы с исключительно сельским хозяйством','Районы с добывающей промышленностью'], ans:1, type:'single'},
+    {q:'Чем характеризуются районы нового освоения?', opts:['Богатством разнообразных природных ресурсов','Высокой плотностью населения','Отсутствием полезных ископаемых','Развитым сельским хозяйством'], ans:0, type:'single'},
+    {q:'Что такое аграрные районы?', opts:['Районы с развитой промышленностью','Районы, слабо затронутые индустриализацией','Районы с высокими технологиями','Районы с финансовыми центрами'], ans:1, type:'single'},
+    {q:'Где обычно расположены районы нового освоения?', opts:['В центральных частях развитых стран','В регионах с богатыми природными ресурсами','В перенаселенных районах','В районах с истощенными ресурсами'], ans:1, type:'single'},
+    {q:'Что характерно для депрессивных районов?', opts:['Высокие темпы экономического роста','Слабое влияние НТР, преобладание рядовых производств','Развитая наукоемкая промышленность','Высокий уровень инвестиций'], ans:1, type:'single'},
+    {q:'Какие производства преобладают в старопромышленных районах?', opts:['Наукоемкие производства','Рядовые производства','IT-технологии','Фармацевтика'], ans:1, type:'single'},
+    {q:'Что НЕ характерно для высокоразвитых районов?', opts:['Крупные научные центры','Наукоемкие производства','Слаборазвитая инфраструктура','Развитая сфера услуг'], ans:2, type:'single'}
+  ]},
+  {section:'Международный туризм и торговые партнеры', qs:[
+    {q:'Когда была основана Всемирная туристская организация?', opts:['1965 год','1975 год','1985 год','1995 год'], ans:1, type:'single'},
+    {q:'Сколько стран объединяет Всемирная туристская организация?', opts:['80 стран','100 стран','120 стран','150 стран'], ans:2, type:'single'},
+    {q:'Какие страны являются крупными центрами международного туризма?', opts:['Франция, США, Испания, Италия, Китай','Россия, Казахстан, Украина','Саудовская Аравия, Иран, Ирак','Германия, Япония, Южная Корея'], ans:0, type:'single'},
+    {q:'Какие островные страны Карибского моря образуют особую группу в туризме?', opts:['Барбадос, Гренада, Багамские острова','Мальдивы, Сейшелы','Куба, Ямайка','Фиджи, Самоа'], ans:0, type:'single'},
+    {q:'Какие страны являются крупными торговыми партнерами Казахстана?', opts:['Великобритания, Германия, США, Китай, Швейцария, Южная Корея','Япония, Австралия, Новая Зеландия','Бразилия, Аргентина, Мексика','Египет, Турция, Иран'], ans:0, type:'single'},
+    {q:'Через какую компанию реализуются отношения между Южной Кореей и Казахстаном?', opts:['Hyundai','LG','Samsung','Kia'], ans:2, type:'single'},
+    {q:'Что приобрела китайская сторона у Казахстана?', opts:['Акции "Актобемунайгаз"','Месторождение Тенгиз','Казахстанскую железную дорогу','Банковский сектор'], ans:0, type:'single'},
+    {q:'Что поставляет Индия в Казахстан?', opts:['Лекарственные препараты, чай, товары бытового назначения','Автомобили, электронику','Нефть, газ','Зерно, муку'], ans:0, type:'single'},
+    {q:'Какие объекты построили турецкие строители в Казахстане?', opts:['Гостиница "Анкара" и магазин "Рамстор" в Алматы, макаронный завод в Петропавловске','Нефтепровод','АЭС','Метрополитен'], ans:0, type:'single'},
+    {q:'Какие острова в Индийском океане популярны для туризма?', opts:['Сейшелы, Мальдивы','Гавайи, Таити','Кипр, Крит','Бали, Ява'], ans:0, type:'single'},
+    {q:'Какая страна НЕ входит в крупные центры международного туризма?', opts:['Франция','США','Испания','Северная Корея'], ans:3, type:'single'}
+  ]},
+  {section:'Мировое хозяйство и экономические группировки', qs:[
+    {q:'Когда окончательно сформировалось мировое хозяйство?', opts:['В начале 18 века','В конце 19 века','В середине 20 века','В начале 21 века'], ans:1, type:'single'},
+    {q:'Как характеризовалась географическая модель мирового хозяйства до начала 20 века?', opts:['Наличием нескольких центров','Наличием одного центра - Европы','Отсутствием экономических центров','Доминированием Азии'], ans:1, type:'single'},
+    {q:'Когда мировое хозяйство раскололось на две системы?', opts:['1945 год','1917 год','1991 год','2000 год'], ans:1, type:'single'},
+    {q:'Какие две системы образовались после раскола мирового хозяйства?', opts:['Капиталистическая и социалистическая','Демократическая и тоталитарная','Промышленная и аграрная','Восточная и западная'], ans:0, type:'single'},
+    {q:'Когда Казахстан подписал Договор об углублении экономической интеграции?', opts:['1991 год','1996 год','2000 год','2005 год'], ans:1, type:'single'},
+    {q:'С кем Казахстан создал Таможенный союз в 2010 году?', opts:['С Китаем и Индией','С Россией и Беларусью','С США и ЕС','С странами Центральной Азии'], ans:1, type:'single'},
+    {q:'Какие два старейших центра мировой экономики остаются самыми мощными?', opts:['Американский и Азиатский','Европейский и Американский','Япония и Китай','Российский и Индийский'], ans:1, type:'single'},
+    {q:'Какие центры мировой экономики относятся к среднему возрасту?', opts:['Япония и СНГ','Китай и Индия','США и Европа','Африка и Латинская Америка'], ans:0, type:'single'},
+    {q:'Какие страны особенно интенсивно развиваются в современной мировой экономике?', opts:['Китай и НИС','США и Канада','Германия и Франция','Россия и Беларусь'], ans:0, type:'single'},
+    {q:'Какие страны относятся к НИС?', opts:['Республика Корея, Сингапур, Тайвань, Аргентина, Бразилия, Мексика','США, Канада, Япония','Россия, Китай, Индия','Германия, Франция, Великобритания'], ans:0, type:'single'},
+    {q:'Какие страны входят в состав стран Персидского залива?', opts:['Оман, ОАЭ, Саудовская Аравия, Катар, Бахрейн, Кувейт, Ирак, Иран','Египет, Ливия, Тунис','Турция, Сирия, Ливан','Пакистан, Афганистан, Индия'], ans:0, type:'single'},
+    {q:'Когда был создан Таможенный союз между Россией, Беларусью и Казахстаном?', opts:['2000 год','2005 год','2010 год','2015 год'], ans:2, type:'single'}
+  ]},
+  {section:'Классификация стран мира', qs:[
+    {q:'Какие страны входят в "Большую семерку"?', opts:['США, Япония, Великобритания, Германия, Франция, Италия, Канада','Китай, Индия, Бразилия, Россия, ЮАР','Сингапур, Южная Корея, Тайвань, Гонконг','Саудовская Аравия, ОАЭ, Кувейт, Катар'], ans:0, type:'single'},
+    {q:'Что такое страны переселенческого капитализма?', opts:['Страны, не прошедшие феодальный строй: Австралия, Новая Зеландия, ЮАР, Израиль','Страны с плановой экономикой','Страны с высоким уровнем эмиграции','Страны с преобладанием сельского хозяйства'], ans:0, type:'single'},
+    {q:'Какие страны относятся к странам с переходной экономикой?', opts:['Страны Западной Европы','Страны Восточной Европы, бывшего СССР и Монголия','Страны Африки','Страны Латинской Америки'], ans:1, type:'single'},
+    {q:'Какие страны остаются социалистическими?', opts:['Китай, Куба, Вьетнам, КНДР','Россия, Беларусь, Казахстан','Венесуэла, Боливия, Никарагуа','Швеция, Норвегия, Финляндия'], ans:0, type:'single'},
+    {q:'Что такое новые индустриальные страны (НИС)?', opts:['Страны с сырьевой экономикой','Страны, сделавшие резкий скачок в экономике','Страны с преобладанием сельского хозяйства','Страны с низким уровнем развития'], ans:1, type:'single'},
+    {q:'Какие страны относятся к "азиатским тиграм"?', opts:['Республика Корея, Сингапур, Тайвань','Япония, Китай, Индия','Таиланд, Вьетнам, Малайзия','Индонезия, Филиппины, Бруней'], ans:0, type:'single'},
+    {q:'Что такое ключевые страны развивающегося мира?', opts:['Китай, Индия, Бразилия, Мексика','США, Канада, Австралия','Германия, Франция, Великобритания','Япония, Южная Корея, Сингапур'], ans:0, type:'single'},
+    {q:'Чем характеризуются беднейшие страны мира?', opts:['Высоким уровнем промышленности','Потребительским сельским хозяйством, монокультурностью','Развитой сферой услуг','Высокими технологиями'], ans:1, type:'single'},
+    {q:'Какие страны относятся к странам-квартиросдатчикам?', opts:['Мальта, Кипр, Бахрейн, Либерия, Багамские острова, Барбадос, Панама','США, Канада','Китай, Индия','Германия, Франция'], ans:0, type:'single'},
+    {q:'Что такое страны плантационного хозяйства?', opts:['Страны с развитой IT-индустрией','Страны с развитым плантационным хозяйством тропических культур','Страны с горнодобывающей промышленностью','Страны с финансовыми центрами'], ans:1, type:'single'},
+    {q:'Какие страны относятся к странам-экспортерам нефти?', opts:['Страны Персидского залива, Ливия, Венесуэла','Япония, Южная Корея','Бразилия, Аргентина','Индия, Пакистан'], ans:0, type:'single'},
+    {q:'Каков ВВП на душу населения в беднейших странах?', opts:['100-300 долларов США','1000-2000 долларов','5000-10000 долларов','Свыше 20000 долларов'], ans:0, type:'single'},
+    {q:'Какие страны образуют второй эшелон НИС?', opts:['Малайзия, Таиланд, Индонезия','Китай, Индия','США, Канада','Германия, Франция'], ans:0, type:'single'},
+    {q:'Что характерно для классических развивающихся стран?', opts:['ВВП на душу населения от 2 до 5 тысяч долларов','Высокий уровень промышленного развития','Развитая наукоемкая экономика','Высокий уровень жизни населения'], ans:0, type:'single'}
+  ]},
+  {section:'Географический мониторинг', qs:[
+    {q:'На каких уровнях проводится географический мониторинг?', opts:['Только на глобальном','Глобальном, региональном, локальном','Только на региональном','Только на локальном'], ans:1, type:'single'},
+    {q:'Что изучается на глобальном уровне мониторинга?', opts:['Только состояние атмосферы','Состояние атмосферы, озоносферы, гидросферы, животного и растительного мира','Только уровень диоксида углерода','Только состояние почв'], ans:1, type:'single'},
+    {q:'Какие методы мониторинга существуют?', opts:['Только аэрокосмические','Аэрокосмические и наземные','Только наземные','Только лабораторные'], ans:1, type:'single'},
+    {q:'Когда начали использовать аэрокосмические методы в географии?', opts:['В 40-х годах 20 века','В 60-х годах 20 века','В 80-х годах 20 века','В 2000-х годах'], ans:1, type:'single'},
+    {q:'Чем отличаются космические снимки от аэрофотоснимков?', opts:['Более низким качеством','Обзорным характером и охватом большей территории','Отсутствием цветности','Более высокой стоимостью'], ans:1, type:'single'},
+    {q:'С какой высоты делаются снимки с искусственных спутников?', opts:['10-20 км','80-250 км','200-1500 км','5000-10000 км'], ans:2, type:'single'},
+    {q:'Что включает в себя наземный географический мониторинг?', opts:['Только географические методы','Географические, физико-химические, биологические методы и обработку данных','Только физико-химические методы','Только биологические методы'], ans:1, type:'single'},
+    {q:'Какие методы относятся к географическим методам мониторинга?', opts:['Геоморфологические, климатологические, гидрологические, геоботанические и ландшафтные','Только химические анализы','Только математическое моделирование','Только лабораторные исследования'], ans:0, type:'single'},
+    {q:'Что такое физико-химические методы мониторинга?', opts:['Методы основанные на физических и химических измерениях проб','Только визуальное наблюдение','Только опрос населения','Только картографирование'], ans:0, type:'single'},
+    {q:'Что позволяют определить биологические методы мониторинга?', opts:['Изменения в окружающей природной среде','Только химический состав воды','Только температуру воздуха','Только геологическое строение'], ans:0, type:'single'},
+    {q:'Что включает обработка данных в мониторинге?', opts:['Метод дешифровки и статистические методы','Только полевые исследования','Только лабораторные анализы','Только визуальное наблюдение'], ans:0, type:'single'}
+  ]},
+  {section:'Дистанционное зондирование и методы исследования', qs:[
+    {q:'Какие основные объекты дистанционного зондирования?', opts:['Только погода и климат','Погода и климат, элементы окружающей среды, океаны и моря, земная поверхность','Только океаны и моря','Только земная поверхность'], ans:1, type:'single'},
+    {q:'Что такое БПЛА?', opts:['Большой подводный лодочный аппарат','Беспилотный летательный аппарат','Быстрый поезд дальнего следования','Биологический прибор для анализа воздуха'], ans:1, type:'single'},
+    {q:'Что такое камеральное дешифрирование?', opts:['Полевое исследование','Офисная работа по выделению контуров и объектов на снимках','Лабораторный анализ проб','Анкетирование населения'], ans:1, type:'single'},
+    {q:'Что такое полевое дешифрирование?', opts:['Работа в офисе','Исследование непосредственно на местности','Анализ архивных данных','Компьютерное моделирование'], ans:1, type:'single'},
+    {q:'Что такое мониторинг?', opts:['Производство товаров','Наблюдение за состоянием окружающей среды','Добыча полезных ископаемых','Строительство объектов'], ans:1, type:'single'},
+    {q:'Что такое биоиндикация?', opts:['Оценка качества среды по состоянию живых организмов','Измерение температуры воздуха','Анализ почвенных проб','Изучение рельефа'], ans:0, type:'single'},
+    {q:'Что такое дешифровка?', opts:['Выявление объектов на космических снимках','Проведение экспериментов','Написание научных статей','Преподавание географии'], ans:0, type:'single'},
+    {q:'Что такое цифровая революция в географии?', opts:['Внедрение математических методов исследования','Переход на цифровые карты','Использование компьютеров','Развитие интернета'], ans:0, type:'single'},
+    {q:'Что такое количественные методы в географии?', opts:['Совокупность математических и статистических методов','Только измерение расстояний','Только картографирование','Только описание местности'], ans:0, type:'single'},
+    {q:'Что такое временной ряд в исследованиях?', opts:['Данные собранные в разные промежутки времени','Географические координаты','Статистические отчеты','Картографические материалы'], ans:0, type:'single'},
+    {q:'Что такое балансовый метод?', opts:['Метод расчета для прогнозирования развития систем','Метод картографирования','Метод полевых исследований','Метод анкетирования'], ans:0, type:'single'},
+    {q:'Какие научные методы применяются в исследованиях?', opts:['Эмпирический и теоретический','Только лабораторные','Только полевые','Только статистические'], ans:0, type:'single'},
+    {q:'Что включает эмпирический метод?', opts:['Наблюдения, эксперимент, группировка, классификация, описание','Только теоретические выкладки','Только математические расчеты','Только компьютерное моделирование'], ans:0, type:'single'},
+    {q:'Что включает теоретический метод?', opts:['Построение гипотез, теорий, формулировка законов','Только полевые наблюдения','Только лабораторные анализы','Только сбор данных'], ans:0, type:'single'}
+  ]},
+  {section:'Международные организации и Казахстан', qs:[
+    {q:'Когда Казахстан стал участником ВОЗ?', opts:['1991 год','1992 год','1995 год','2000 год'], ans:1, type:'single'},
+    {q:'Когда Казахстан вступил в МАГАТЕ?', opts:['1992 год','1994 год','1996 год','1998 год'], ans:1, type:'single'},
+    {q:'Когда была создана ОДКБ?', opts:['1991 год','1992 год','1995 год','2000 год'], ans:1, type:'single'},
+    {q:'Когда Казахстан вступил в ООН?', opts:['1991 год','1992 год','1995 год','2000 год'], ans:1, type:'single'},
+    {q:'Какие страны входят в ШОС на 2024 год?', opts:['Китай, Казахстан, Индия, Иран, Кыргызстан, Пакистан, Россия, Таджикистан, Узбекистан','США, Канада, Мексика','Страны ЕС','Страны АСЕАН'], ans:0, type:'single'},
+    {q:'Когда были установлены дипломатические отношения между РК и ЕС?', opts:['1991 год','1993 год','1995 год','2000 год'], ans:1, type:'single'},
+    {q:'Когда Казахстан председательствовал в ОБСЕ?', opts:['2005 год','2010 год','2015 год','2020 год'], ans:1, type:'single'},
+    {q:'Когда была создана Ассамблея народа Казахстана?', opts:['1991 год','1995 год','2000 год','2005 год'], ans:1, type:'single'},
+    {q:'Какие задачи у Ассамблеи народа Казахстана?', opts:['Равенство прав граждан, развитие национальных культур, укрепление дружбы народов','Экономическое развитие','Военная безопасность','Внешняя политика'], ans:0, type:'single'},
+    {q:'Когда Казахстан вступил в ОИК?', opts:['1992 год','1995 год','2000 год','2005 год'], ans:1, type:'single'},
+    {q:'Когда был создан ЕврАзЭС?', opts:['1995 год','2000 год','2005 год','2010 год'], ans:1, type:'single'},
+    {q:'Какие страны входят в ЕврАзЭС?', opts:['Белоруссия, Казахстан, Россия, Таджикистан, Киргизия','Страны ЕС','Страны СНГ','Страны ШОС'], ans:0, type:'single'},
+    {q:'Когда Казахстан вступил в СНГ?', opts:['1991 год','1995 год','2000 год','2005 год'], ans:0, type:'single'},
+    {q:'По каким направлениям проводится сотрудничество с ОБСЕ?', opts:['Военно-политическому, экономико-экологическому, гуманитарному','Только экономическому','Только политическому','Только культурному'], ans:0, type:'single'}
+  ]},
+  {section:'Антропогенные факторы и исторические цивилизации', qs:[
+    {q:'На какие виды делятся антропогенные факторы?', opts:['Прямые и косвенные','Естественные и искусственные','Внутренние и внешние','Постоянные и временные'], ans:0, type:'single'},
+    {q:'Что относится к прямым антропогенным факторам?', opts:['Изменение ландшафтов','Истребление, завоз и акклиматизация биологических ресурсов, охрана окружающей среды','Вырубка лесов, распашка земель','Добыча полезных ископаемых'], ans:1, type:'single'},
+    {q:'Что относится к косвенным антропогенным факторам?', opts:['Охрана окружающей среды','Изменение ландшафтов и их компонентов: вырубка лесов, распашка, добыча полезных ископаемых','Завоз биологических ресурсов','Создание ООПТ'], ans:1, type:'single'},
+    {q:'Где были сформированы первые цивилизации?', opts:['В Северной Америке','В Австралии','В Средиземноморском бассейне, на Ближнем, Среднем и Дальнем Востоке','В Южной Америке'], ans:2, type:'single'},
+    {q:'Что такое концепция устойчивого развития?', opts:['Развитие без учета экологии','Гармония между людьми, обществом и природой, развитие экономики без загрязнения окружающей среды','Развитие только экономики','Развитие только экологии'], ans:1, type:'single'},
+    {q:'Какие принципы включает концепция устойчивого развития?', opts:['Гармония между людьми, обществом и природой; развитие экономики без загрязнения; свобода, мир и гуманизм; единство экологического и экономического развития','Только экономический рост','Только экологическая защита','Только социальное развитие'], ans:0, type:'single'},
+    {q:'Что такое режим реки?', opts:['Скорость течения реки','Закономерное изменение количества воды в реке','Глубина реки','Ширина реки'], ans:1, type:'single'},
+    {q:'Что такое половодье?', opts:['Ежегодный период наибольшего подъема уровня воды','Период низкого уровня воды','Кратковременное повышение уровня воды','Замерзание реки'], ans:0, type:'single'},
+    {q:'Что такое межень?', opts:['Период высокого уровня воды','Период устойчивого низкого уровня воды','Период ледохода','Период паводка'], ans:1, type:'single'},
+    {q:'Что такое паводок?', opts:['Кратковременное повышение уровня воды','Постоянный высокий уровень','Сезонное изменение уровня','Засуха в бассейне реки'], ans:0, type:'single'},
+    {q:'Какие характеристики объектов определяются в полевых условиях?', opts:['Ширина, длина, глубина и другие параметры','Только название объектов','Только цвет объектов','Только возраст объектов'], ans:0, type:'single'},
+    {q:'Какие варианты представления результатов исследования существуют?', opts:['Вербальная, графическая, символическая, предметно-обзорная','Только текстовый','Только графический','Только устный'], ans:0, type:'single'}
+  ]}
+];
+
+/* SHUFFLE FUNCTION - Fisher-Yates algorithm */
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+/* SHUFFLE OPTIONS IN EACH QUESTION */
+data.forEach(section => {
+  section.qs.forEach(question => {
+    const originalAns = question.ans;
+    const originalOpts = [...question.opts];
+    
+    const indices = Array.from({length: question.opts.length}, (_, i) => i);
+    const shuffledIndices = shuffleArray([...indices]);
+    
+    question.opts = shuffledIndices.map(i => originalOpts[i]);
+    
+    if (question.type === 'single') {
+      question.ans = shuffledIndices.indexOf(originalAns);
+    } else if (question.type === 'multi') {
+      question.ans = originalAns.map(ansIndex => shuffledIndices.indexOf(ansIndex));
+    }
+  });
+});
+
+/* ОСТАЛЬНОЙ КОД БЕЗ ИЗМЕНЕНИЙ */
+const main = document.getElementById('main');
+let qGlobalIndex = 0;
+const state = [];
+
+data.forEach((section)=>{
+  const secEl = document.createElement('section');
+  secEl.className = 'section';
+  const h2 = document.createElement('h2');
+  h2.textContent = section.section;
+  secEl.appendChild(h2);
+
+  let localIndex = 0;
+  section.qs.forEach((q)=>{
+    localIndex++;
+    qGlobalIndex++;
+    const qIndex = qGlobalIndex - 1;
+    state.push({answered:false, correct:false});
+    const qDiv = document.createElement('div');
+    qDiv.className = 'q';
+    qDiv.id = `q-${section.section.replace(/\s+/g,'_')}-${localIndex}`;
+    const h3 = document.createElement('h3');
+    h3.textContent = `${localIndex}. ${q.q}`;
+    qDiv.appendChild(h3);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    q.opts.forEach((opt,i)=>{
+      const id = `q${qGlobalIndex}_opt${i}`;
+      const label = document.createElement('label');
+      label.className = 'opt';
+      label.htmlFor = id;
+      const input = document.createElement('input');
+      input.type = (q.type==='multi') ? 'checkbox' : 'radio';
+      input.name = `q${qGlobalIndex}`;
+      input.id = id;
+      input.value = i;
+      const span = document.createElement('span');
+      span.textContent = opt;
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    qDiv.appendChild(opts);
+
+    const controls = document.createElement('div');
+    controls.className = 'controls';
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.type = 'button';
+    btn.textContent = 'Подтвердить ответ';
+    const note = document.createElement('div');
+    note.className = 'note';
+    controls.appendChild(btn);
+    controls.appendChild(note);
+    qDiv.appendChild(controls);
+
+    btn.addEventListener('click', (() => { const currentIndex = qIndex; const currentGlobal = qGlobalIndex; return () => {
+      if(state[currentIndex].answered) return;
+      if(q.type==='single'){
+        const sel = qDiv.querySelector(`input[name='q${currentGlobal}']:checked`);
+        if(!sel){ note.textContent='Выберите вариант ответа!'; note.style.color='#ff8800'; note.classList.add('show'); return; }
+        const val = Number(sel.value);
+        if(val === q.ans){
+          note.innerHTML = `<span class="badge ok">Верно</span> Правильный ответ: ${q.opts[q.ans]}`;
+          note.classList.add('show'); note.style.color=''; state[currentIndex].correct=true;
+          const labels = qDiv.querySelectorAll('label.opt'); labels[val].classList.add('highlight-correct');
+        } else {
+          note.innerHTML = `<span class="badge err">Неверно</span> Ваш ответ: ${q.opts[val]}. Правильно: ${q.opts[q.ans]}`;
+          note.classList.add('show'); state[currentIndex].correct=false;
+          const labels = qDiv.querySelectorAll('label.opt'); if(labels[val]) labels[val].classList.add('highlight-wrong');
+          if(labels[q.ans]) labels[q.ans].classList.add('highlight-correct');
+        }
+        qDiv.querySelectorAll('input').forEach(i=>i.disabled=true);
+        btn.disabled=true;
+        state[currentIndex].answered=true;
+        qDiv.animate([{transform:'scale(1)'},{transform:'scale(1.01)'}],{duration:260,fill:'forwards',easing:'cubic-bezier(.2,.9,.3,1)'});
+        window.scrollBy({top:200,behavior:'smooth'});
+      } else if(q.type==='multi'){
+        const checked = [...qDiv.querySelectorAll(`input[name='q${currentGlobal}']:checked`)].map(i=>Number(i.value)).sort();
+        if(checked.length===0){ note.textContent='Выберите варианты ответа!'; note.style.color='#ff8800'; note.classList.add('show'); return; }
+        const expected = q.ans.slice().sort();
+        const equal = (checked.length===expected.length) && checked.every((v,i)=>v===expected[i]);
+        if(equal){
+          note.innerHTML = `<span class="badge ok">Верно</span> Вы выбрали все правильные варианты.`;
+          note.classList.add('show'); state[currentIndex].correct=true;
+          expected.forEach(idx=>{ qDiv.querySelectorAll('label.opt')[idx].classList.add('highlight-correct'); });
+        } else {
+          const correctList = expected.map(i=>q.opts[i]).join(', ');
+          const yourList = checked.map(i=>q.opts[i]).join(', ');
+          note.innerHTML = `<span class="badge err">Неверно</span> Ваш выбор: ${yourList || '—'}. Правильные: ${correctList}.`;
+          note.classList.add('show'); state[currentIndex].correct=false;
+          expected.forEach(idx=>{ qDiv.querySelectorAll('label.opt')[idx].classList.add('highlight-correct'); });
+        }
+        qDiv.querySelectorAll('input').forEach(i=>i.disabled=true);
+        btn.disabled=true;
+        state[currentIndex].answered=true;
+        qDiv.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:420, easing:'ease-out'});
+        window.scrollBy({top:200,behavior:'smooth'});
+      }
+    }})());
+
+    secEl.appendChild(qDiv);
+  });
+
+  main.appendChild(secEl);
+});
+
+const backdrop = document.getElementById('backdrop');
+const modalBox = document.getElementById('modalBox');
+const modalBody = document.getElementById('modal-body');
+const confettiCanvas = document.getElementById('confetti');
+let confettiCtx = confettiCanvas.getContext('2d');
+let confettiParticles = [];
+function initConfetti(){
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+function launchConfetti(){
+  initConfetti();
+  confettiParticles = [];
+  const colors = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899'];
+  for(let i=0;i<200;i++){
+    confettiParticles.push({
+      x: Math.random()*confettiCanvas.width,
+      y: -Math.random()*confettiCanvas.height,
+      vx: (Math.random()-0.5)*6,
+      vy: Math.random()*6+2,
+      size: Math.random()*8+4,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random()*360,
+      vr: (Math.random()-0.5)*10
+    });
+  }
+  confettiCanvas.classList.add('show');
+  renderConfetti();
+  setTimeout(()=>{ confettiCanvas.classList.remove('show'); }, 5200);
+}
+let confettiAnimId = null;
+function renderConfetti(){
+  if(!confettiCtx) confettiCtx = confettiCanvas.getContext('2d');
+  confettiCtx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+  for(let p of confettiParticles){
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.12;
+    p.rot += p.vr;
+    confettiCtx.save();
+    confettiCtx.translate(p.x,p.y);
+    confettiCtx.rotate(p.rot*Math.PI/180);
+    confettiCtx.fillStyle = p.color;
+    confettiCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+    confettiCtx.restore();
+  }
+  confettiParticles = confettiParticles.filter(p=>p.y < confettiCanvas.height + 50);
+  if(confettiParticles.length>0){
+    confettiAnimId = requestAnimationFrame(renderConfetti);
+  } else {
+    if(confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    confettiAnimId = null;
+  }
+}
+
+document.getElementById('submit-all').addEventListener('click', ()=>{
+  const answered = state.filter(s=>s.answered).length;
+  const correct = state.filter(s=>s.correct).length;
+  const percent = Math.round((correct/state.length)*100);
+  modalBody.innerHTML = `<strong style="font-size:22px">${correct} / ${state.length} (${percent}%)</strong><p style="margin-top:8px;color:var(--muted)">Отвечено: ${answered} вопросов.</p>`;
+  backdrop.style.pointerEvents = 'auto';
+  backdrop.classList.add('show');
+  modalBox.classList.add('show');
+  launchConfetti();
+});
+
+document.getElementById('close-modal').addEventListener('click', ()=>{
+  backdrop.classList.remove('show');
+  modalBox.classList.remove('show');
+  backdrop.style.pointerEvents = 'none';
+});
+
+document.getElementById('reset').addEventListener('click', ()=>{
+  if(!confirm('Сбросить тест и начать заново?')) return;
+  state.forEach((s,idx)=>{ s.answered=false; s.correct=false; });
+  document.querySelectorAll('input').forEach(i=>{ i.disabled=false; i.checked=false; });
+  document.querySelectorAll('button.btn').forEach(b=>b.disabled=false);
+  document.querySelectorAll('.note').forEach(n=>{ n.textContent=''; n.classList.remove('show'); });
+  document.querySelectorAll('label.opt').forEach(l=>{ l.classList.remove('highlight-correct','highlight-wrong'); });
+  backdrop.classList.remove('show');
+  modalBox.classList.remove('show');
+  backdrop.style.pointerEvents = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+window.addEventListener('resize', initConfetti);
+initConfetti();
+</script>
+</body>
+</html>
